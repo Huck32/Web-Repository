@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Taco Shop in San Diego</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="floating-tacos" aria-hidden="true">
+      <span class="taco t1">🌮</span>
+      <span class="taco t2">🌮</span>
+      <span class="taco t3">🌮</span>
+      <span class="taco t4">🌮</span>
+      <span class="taco t5">🌮</span>
+    </div>
+
+    <header>
+      <div class="logo">🌮 TacoFinder SD</div>
+      <div class="badge">Powered by Google</div>
+    </header>
+
+    <main>
+      <div class="hero-content">
+        <p class="eyebrow">San Diego's #1</p>
+        <h1>Find the <span class="highlight">Highest-Rated</span> Taco Shop</h1>
+        <p class="subtitle">We search Google's real-time ratings to surface the absolute best taco in America's Finest City.</p>
+
+        <div class="api-key-section" id="apiKeySection">
+          <div class="api-input-wrap">
+            <input
+              type="text"
+              id="apiKeyInput"
+              placeholder="Enter your Google Places API key..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="btn-search" id="searchBtn" onclick="startSearch()">
+              <span class="btn-text">Find Best Taco</span>
+              <span class="btn-icon">&#8594;</span>
+            </button>
+          </div>
+          <p class="api-note">
+            Need an API key?
+            <a href="https://developers.google.com/maps/documentation/places/web-service/get-api-key" target="_blank" rel="noopener">Get one free from Google Cloud</a>.
+            Make sure <strong>Places API</strong> is enabled.
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Results section -->
+  <section class="results-section" id="resultsSection" aria-live="polite">
+    <!-- Loading state -->
+    <div class="state loading-state" id="loadingState">
+      <div class="spinner"></div>
+      <p class="loading-text">Searching Google for San Diego's finest taco...</p>
+    </div>
+
+    <!-- Error state -->
+    <div class="state error-state" id="errorState">
+      <div class="error-icon">&#9888;</div>
+      <h2 id="errorTitle">Something went wrong</h2>
+      <p id="errorMsg">Please check your API key and try again.</p>
+      <button class="btn-retry" onclick="resetSearch()">Try Again</button>
+    </div>
+
+    <!-- Winner card -->
+    <div class="state winner-state" id="winnerState">
+      <div class="winner-label">
+        <span class="trophy">&#127942;</span> #1 Google-Rated Taco Shop in San Diego
+      </div>
+
+      <div class="card" id="winnerCard">
+        <div class="card-photo-wrap">
+          <img id="winnerPhoto" src="" alt="" class="card-photo" />
+          <div class="card-photo-placeholder" id="photoPlaceholder">🌮</div>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-name" id="winnerName"></h2>
+
+          <div class="card-rating">
+            <div class="stars" id="winnerStars"></div>
+            <span class="rating-number" id="winnerRating"></span>
+            <span class="rating-count" id="winnerReviews"></span>
+          </div>
+
+          <div class="card-meta">
+            <div class="meta-item" id="winnerAddressWrap">
+              <span class="meta-icon">&#128205;</span>
+              <span id="winnerAddress"></span>
+            </div>
+            <div class="meta-item" id="winnerStatusWrap">
+              <span class="meta-icon">&#128337;</span>
+              <span id="winnerStatus"></span>
+            </div>
+            <div class="meta-item" id="winnerPriceWrap">
+              <span class="meta-icon">&#128176;</span>
+              <span id="winnerPrice"></span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a id="winnerMapsLink" href="#" target="_blank" rel="noopener" class="btn-maps">
+              Open in Google Maps
+            </a>
+            <button class="btn-secondary" onclick="resetSearch()">Search Again</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="results-disclaimer">Results are based on live Google Places ratings at time of search.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>TacoFinder SD &mdash; Fueled by hunger &amp; Google Places API</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
